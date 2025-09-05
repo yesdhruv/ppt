@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dhruv Rawat - Infosys Presentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .slide-container {
+            width: 90%;
+            max-width: 1000px;
+            height: 85vh;
+            position: relative;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            opacity: 0;
+            transform: translateX(100px);
+            transition: all 0.5s ease;
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .slide h1 {
+            font-size: 3.5rem;
+            margin-bottom: 40px;
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .slide h2 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: #87CEEB;
+            border-bottom: 3px solid #87CEEB;
+            padding-bottom: 15px;
+            text-align: center;
+        }
+
+        .intro-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .profile-info {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 25px 0;
+            border-left: 5px solid #FFD700;
+            text-align: center;
+        }
+
+        .highlight-box {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 25px 0;
+            border-left: 5px solid #32CD32;
+            transition: transform 0.3s ease;
+        }
+
+        .highlight-box:hover {
+            transform: translateX(10px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            margin: 40px 0;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            min-width: 150px;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: scale(1.1);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #FFD700;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: #B0C4DE;
+            margin-top: 10px;
+        }
+
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin: 30px 0;
+        }
+
+        .skill-tag {
+            background: linear-gradient(45deg, #FF6B6B, #FF8E53);
+            padding: 15px 25px;
+            border-radius: 30px;
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: transform 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            transform: scale(1.15);
+        }
+
+        .aspiration-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .aspiration-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            border-left: 5px solid #FFD700;
+            transition: transform 0.3s ease;
+            text-align: center;
+        }
+
+        .aspiration-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .timeline-container {
+            margin: 30px 0;
+        }
+
+        .timeline-item {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            border-left: 5px solid #32CD32;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .timeline-item:hover {
+            transform: translateX(15px);
+        }
+
+        .timeline-year {
+            color: #FFD700;
+            font-weight: bold;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 100;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid #FFD700;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: #FFD700;
+            color: #1e3c72;
+            transform: scale(1.1);
+        }
+
+        .slide-number {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .contact-info {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #B0C4DE;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+
+        .highlight-text {
+            background: linear-gradient(45deg, #FF6B6B, #FF8E53);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: bold;
+        }
+
+        .main-content {
+            flex-grow: 1;
+        }
+
+        @media (max-width: 768px) {
+            .slide {
+                padding: 30px;
+            }
+            
+            .slide h1 {
+                font-size: 2.5rem;
+            }
+            
+            .aspiration-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-container {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <!-- Slide 1: About Me -->
+        <div class="slide active" id="slide1">
+            <div class="slide-number">1 / 2</div>
+            <div class="main-content">
+                <h1>About Me</h1>
+                
+                <div class="profile-info">
+                    <h2 style="color: white; border: none; margin-bottom: 15px; font-size: 2.5rem;">Dhruv Rawat</h2>
+                    <p style="font-size: 1.4rem; color: #87CEEB;">Software Analyst & Problem Solver</p>
+                    <p style="font-size: 1.2rem; color: #B0C4DE; margin-top: 15px;">B.Tech IT | MSIT New Delhi | <span class="highlight-text">CGPA 9.0</span></p>
+                </div>
+
+                <div class="stats-container">
+                    <div class="stat-item">
+                        <span class="stat-number">500+</span>
+                        <div class="stat-label">LeetCode Problems</div>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">1+</span>
+                        <div class="stat-label">Years Experience</div>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">1600+</span>
+                        <div class="stat-label">LeetCode Rating</div>
+                    </div>
+                </div>
+
+                <h2>Professional Journey</h2>
+                
+                <div class="highlight-box">
+                    <strong style="color: #FFD700; font-size: 1.3rem;">Current Role: Software Analyst at KPMG</strong>
+                    <p style="margin-top: 15px; font-size: 1.2rem;">Contributing to automation initiatives and cloud migrations as a <span class="highlight-text">fast-learning professional</span> delivering measurable business impact</p>
+                </div>
+
+                <div class="highlight-box">
+                    <strong style="color: #87CEEB; font-size: 1.3rem;">Key Strengths</strong>
+                    <div style="margin-top: 20px; font-size: 1.1rem;">
+                        <p>✓ <strong>Full-Stack Development:</strong> React.js, Node.js, Python, Java</p>
+                        <p>✓ <strong>Problem Solving:</strong> Strong algorithmic thinking & DSA expertise</p>
+                        <p>✓ <strong>Academic Excellence:</strong> Top performer with 9.0 CGPA</p>
+                        <p>✓ <strong>Learning Agility:</strong> Quick adoption of new technologies</p>
+                    </div>
+                </div>
+
+                <h2>Core Technologies</h2>
+                <div class="skills-container">
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">Java</span>
+                    <span class="skill-tag">JavaScript</span>
+                    <span class="skill-tag">React.js</span>
+                    <span class="skill-tag">Node.js</span>
+                    <span class="skill-tag">SQL</span>
+                </div>
+            </div>
+
+            <div class="contact-info">
+                📧 DhruvRawat@gmail.com | 🔗 LinkedIn | 💻 GitHub
+            </div>
+        </div>
+
+        <!-- Slide 2: Career Aspirations -->
+        <div class="slide" id="slide2">
+            <div class="slide-number">2 / 2</div>
+            <div class="main-content">
+                <h1>Career Aspirations</h1>
+
+                <div class="profile-info">
+                    <p style="font-size: 1.4rem; font-style: italic;">
+                        "Passionate about leveraging cutting-edge technology to drive <span class="highlight-text">digital transformation</span> and create meaningful business impact"
+                    </p>
+                </div>
+
+                <h2>Why Infosys?</h2>
+                <div class="aspiration-grid">
+                    <div class="aspiration-card">
+                        <h3 style="color: #FFD700; margin-bottom: 20px; font-size: 1.4rem;">🚀 Innovation Leader</h3>
+                        <p style="font-size: 1.1rem;">Infosys's commitment to AI/ML and digital transformation aligns perfectly with my technical expertise and passion for emerging technologies</p>
+                    </div>
+                    
+                    <div class="aspiration-card">
+                        <h3 style="color: #32CD32; margin-bottom: 20px; font-size: 1.4rem;">🌍 Global Impact</h3>
+                        <p style="font-size: 1.1rem;">Opportunity to work on diverse international projects that solve complex business challenges across industries</p>
+                    </div>
+                </div>
+
+                <h2>5-Year Vision</h2>
+                <div class="timeline-container">
+                    <div class="timeline-item">
+                        <div class="timeline-year">Years 1-2: Technology Specialist</div>
+                        <p style="font-size: 1.1rem;">Master Infosys methodologies • Contribute to AI/ML projects • Earn cloud certifications</p>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-year">Years 3-4: Technical Lead</div>
+                        <p style="font-size: 1.1rem;">Lead complex projects • Mentor junior developers • Specialize in emerging technologies</p>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-year">Year 5+: Solution Architect</div>
+                        <p style="font-size: 1.1rem;">Design enterprise solutions • Drive innovation initiatives • Contribute to thought leadership</p>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <h3 style="color: #FFD700; text-align: center; margin-bottom: 25px; font-size: 1.4rem;">My Value Proposition</h3>
+                    <div style="display: flex; justify-content: space-around; flex-wrap: wrap; gap: 25px;">
+                        <div style="text-align: center; flex: 1; min-width: 150px;">
+                            <strong style="color: #32CD32; font-size: 1.2rem;">Problem Solver</strong>
+                            <p style="font-size: 1rem; margin-top: 8px;">Strong analytical thinking</p>
+                        </div>
+                        <div style="text-align: center; flex: 1; min-width: 150px;">
+                            <strong style="color: #87CEEB; font-size: 1.2rem;">Full-Stack Expert</strong>
+                            <p style="font-size: 1rem; margin-top: 8px;">End-to-end development</p>
+                        </div>
+                        <div style="text-align: center; flex: 1; min-width: 150px;">
+                            <strong style="color: #FF6B6B; font-size: 1.2rem;">High Achiever</strong>
+                            <p style="font-size: 1rem; margin-top: 8px;">Academic & professional excellence</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-info">
+                <strong style="color: #FFD700; font-size: 1.4rem;">Ready to Navigate Your Next with Infosys!</strong>
+                <p style="margin-top: 15px; color: #B0C4DE; font-size: 1.2rem;">Bringing technical excellence, innovative thinking, and passion for digital transformation</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="navigation">
+        <button class="nav-btn active" onclick="showSlide(1)">Slide 1</button>
+        <button class="nav-btn" onclick="showSlide(2)">Slide 2</button>
+    </div>
+
+    <script>
+        function showSlide(slideNumber) {
+            // Hide all slides
+            const slides = document.querySelectorAll('.slide');
+            const navButtons = document.querySelectorAll('.nav-btn');
+            
+            slides.forEach(slide => slide.classList.remove('active'));
+            navButtons.forEach(btn => btn.classList.remove('active'));
+            
+            // Show selected slide
+            document.getElementById(`slide${slideNumber}`).classList.add('active');
+            navButtons[slideNumber - 1].classList.add('active');
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                const currentActive = document.querySelector('.slide.active');
+                if (currentActive.id === 'slide1') {
+                    showSlide(2);
+                }
+            } else if (e.key === 'ArrowLeft') {
+                const currentActive = document.querySelector('.slide.active');
+                if (currentActive.id === 'slide2') {
+                    showSlide(1);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
